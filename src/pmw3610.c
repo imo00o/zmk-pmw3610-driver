@@ -768,6 +768,9 @@ static int pmw3610_init_irq(const struct device *dev) {
 static int pmw3610_init(const struct device *dev) {
     LOG_INF("Start initializing...");
 
+    // 起動直後の電圧不安定や、マイコンのフラッシュ書き込みが終わるのを待つ
+    k_msleep(2000);
+
     struct pixart_data *data = dev->data;
     const struct pixart_config *config = dev->config;
     int err;
